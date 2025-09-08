@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "FPME",
+  "version": "1.0.0",
+  "description": "Fingerprinting Monitor Extension",
+  "offline_enabled": true,
+  "permissions": ["activeTab", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_start",
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "128": "/icons/icon_grey_128.png"
+  },
+  "action": {
+    "default_title": "FPmonitor",
+    "default_icon": "/icons/icon_grey_128.png",
+    "default_popup": "popup.html"
+  }
+}
