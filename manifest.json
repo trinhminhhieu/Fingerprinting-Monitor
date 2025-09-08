@@ -4,11 +4,11 @@
   "version": "1.0.0",
   "description": "Fingerprinting Monitor Extension",
   "offline_enabled": true,
-  "permissions": ["activeTab", "tabs", "scripting"],
+  "permissions": ["activeTab", "tabs", "scripting", "storage"],
   "host_permissions": ["<all_urls>"],
   "web_accessible_resources": [
     {
-      "resources": ["inject.js"],
+      "resources": ["inject.js", "fingerprint-spoof.js"],
       "matches": ["<all_urls>"]
     }
   ],

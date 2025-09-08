@@ -2,16 +2,29 @@
 
 ![FPME Logo](icons/icon_grey_128.png)
 
-**FPME** is a Chrome/Edge extension that monitors and analyzes browser fingerprinting activities on websites. It provides real-time insights into how websites track users through various fingerprinting techniques.
+**FPME** is a Chrome/Edge extension that monitors and analyzes browser fingerprinting activities on websites. It provides real-time insights into how websites track users through various fingerprinting techniques. **NEW**: FPME now includes advanced fingerprint spoofing capabilities to protect your privacy by rotating browser identities.
 
 ## 🚀 Features
+
+### 📊 Monitoring & Detection
 
 - **Real-time Fingerprinting Detection**: Monitor Canvas, WebGL, Audio, and other fingerprinting methods
 - **Comprehensive Analysis**: Track 115 JavaScript attributes and 40+ fingerprinting categories
 - **Aggressive Feature Detection**: Identify high-risk tracking techniques (18 categories)
 - **Script Analysis**: Show which scripts are performing fingerprinting
-- **Bilingual Interface**: Vietnamese and English labels
-- **Privacy Protection**: Help users understand their digital footprint
+- **Bilingual Interface**: English labels
+
+### 🎭 NEW: Advanced Fingerprint Spoofing
+
+- **Identity Rotation**: Switch between multiple browser profiles automatically
+- **Canvas Protection**: Add noise to canvas fingerprints to prevent tracking
+- **WebGL Spoofing**: Fake GPU renderer information
+- **Navigator Spoofing**: Modify userAgent, platform, hardware specs
+- **Timezone Shifting**: Change reported timezone and language
+- **Audio Fingerprint Protection**: Alter audio context signatures
+- **Plugin Masking**: Generate realistic but fake plugin lists
+- **Auto-Rotation**: Profiles change every 30 minutes automatically
+- **Manual Controls**: Toggle spoofing on/off and switch profiles instantly
 
 ## 📊 What FPME Tracks
 
@@ -75,9 +88,9 @@ High-risk fingerprinting techniques including:
 
 #### Color Indicators
 
-- 🟢 **Green**: Low fingerprinting activity (safe)
-- 🟡 **Yellow**: Moderate fingerprinting activity (caution)
-- 🔴 **Red**: High fingerprinting activity (privacy risk)
+- **Green**: Low fingerprinting activity (safe)
+- **Yellow**: Moderate fingerprinting activity (caution)
+- **Red**: High fingerprinting activity (privacy risk)
 
 #### Risk Levels
 
@@ -230,13 +243,6 @@ MIT License - see LICENSE file for details.
 - Browser Extension Developer
 
 _FPME was created to help users understand and protect against browser fingerprinting techniques used by websites for tracking purposes._
-
-## 🙏 Acknowledgments
-
-- **EFF (Electronic Frontier Foundation)** for privacy research
-- **Mozilla** for fingerprinting resistance techniques
-- **Brave Browser** team for privacy innovations
-- **Privacy community** for ongoing research and tools
 
 ## Support
 

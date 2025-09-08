@@ -137,6 +137,9 @@ const setScriptInfo = (e) => {
 };
 window.addEventListener("DOMContentLoaded", () => {
   console.log("DOM Content loaded");
+  
+  // Setup spoof controls
+  setupSpoofControls();
   setInterval(function () {
     chrome.tabs.query({ active: !0, currentWindow: !0 }, (tabs) => {
       if (tabs && tabs.length > 0) {
@@ -179,3 +182,60 @@ window.addEventListener("DOMContentLoaded", () => {
       });
     }, 500);
 });
+
+// Setup spoof controls
+function setupSpoofControls() {
+  const spoofCheckbox = document.getElementById('spoofEnabled');
+  const switchButton = document.getElementById('switchProfile');
+  const profileSpan = document.getElementById('currentProfile');
+  
+  // Load saved settings
+  chrome.storage.local.get(['spoofEnabled'], (result) => {
+    spoofCheckbox.checked = result.spoofEnabled !== false; // Default true
+  });
+  
+  // Handle spoof toggle
+  spoofCheckbox.addEventListener('change', (e) => {
+    chrome.storage.local.set({ spoofEnabled: e.target.checked });
+    
+    // Send message to content script
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      if (tabs[0]) {
+        chrome.tabs.sendMessage(tabs[0].id, {
+          action: 'toggleSpoof',
+          enabled: e.target.checked
+        });
+      }
+    });
+  });
+  
+  // Handle profile switch
+  switchButton.addEventListener('click', () => {
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      if (tabs[0]) {
+        chrome.tabs.sendMessage(tabs[0].id, {
+          action: 'switchProfile'
+        }, (response) => {
+          if (response && response.profile) {
+            profileSpan.textContent = response.profile;
+          }
+        });
+      }
+    });
+  });
+  
+  // Get current profile
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    if (tabs[0]) {
+      chrome.tabs.sendMessage(tabs[0].id, {
+        action: 'getCurrentProfile'
+      }, (response) => {
+        if (response && response.profile) {
+          profileSpan.textContent = response.profile;
+        } else {
+          profileSpan.textContent = 'Not active';
+        }
+      });
+    }
+  });
+}

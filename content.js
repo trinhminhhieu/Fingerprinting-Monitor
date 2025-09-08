@@ -1,4 +1,12 @@
 console.log("[FPMON] Content script loaded on:", window.location.href);
+
+// Load fingerprint spoofer first
+var spoofScript = document.createElement("script");
+spoofScript.src = chrome.runtime.getURL("fingerprint-spoof.js");
+spoofScript.setAttribute("data-fpme-spoof", "true");
+(document.head || document.documentElement).appendChild(spoofScript);
+
+// Then load monitoring script
 var s = document.createElement("script"),
   glob_extension_score = {},
   glob_csv = "",
@@ -882,6 +890,40 @@ window.addEventListener(
         r({ script_origins_internal: share_script_origins_internal });
         return true;
       }
+      
+      // Handle spoof control messages
+      if (e.action === 'toggleSpoof') {
+        window.postMessage({ 
+          type: 'fpme_spoof_toggle', 
+          enabled: e.enabled 
+        }, '*');
+        r({ success: true });
+        return true;
+      }
+      
+      if (e.action === 'switchProfile') {
+        window.postMessage({ 
+          type: 'fpme_spoof_switch' 
+        }, '*');
+        
+        // Wait for response from page
+        setTimeout(() => {
+          r({ profile: 'Profile switched' });
+        }, 100);
+        return true;
+      }
+      
+      if (e.action === 'getCurrentProfile') {
+        window.postMessage({ 
+          type: 'fpme_spoof_get_profile' 
+        }, '*');
+        
+        setTimeout(() => {
+          r({ profile: window.fpmeCurrentProfile || 'Unknown' });
+        }, 100);
+        return true;
+      }
+      
     } catch (error) {
       console.log("[FPMON] Error in message listener:", error);
       r({ error: error.message });
